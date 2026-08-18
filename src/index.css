@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== Tokens de color: un set por tema ===== */
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --line: #e5e8ec;
+  --text: #0b0d10;
+  --muted: #5b6572;
+  --glass: rgba(255, 255, 255, 0.72);
+}
+
+.dark {
+  --bg: #0a0a0a;
+  --surface: #111214;
+  --line: #1d1f24;
+  --text: #f2f4f7;
+  --muted: #98a2b3;
+  --glass: rgba(255, 255, 255, 0.035);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* compensa la navbar fija al saltar a una sección con # */
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-base text-ink font-sans antialiased;
+  }
+
+  ::selection {
+    @apply bg-accent/30;
+  }
+
+  /* Foco visible siempre: requisito de accesibilidad */
+  :focus-visible {
+    @apply outline-none ring-2 ring-accent ring-offset-2;
+    --tw-ring-offset-color: var(--bg);
+  }
+}
+
+@layer components {
+  /* Card con glassmorphism sutil, usada en proyectos y skills */
+  .glass {
+    background: var(--glass);
+    @apply border border-line backdrop-blur-md;
+  }
+
+  /* Malla de fondo del hero */
+  .grid-bg {
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 40%, transparent 100%);
+  }
+}
+
+/* Respeta prefers-reduced-motion en animaciones CSS */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

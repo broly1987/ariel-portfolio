@@ -1,0 +1,26 @@
+import { Outlet } from 'react-router-dom';
+import Navbar from './Navbar';
+import Footer from './Footer';
+import ScrollToTop from './ScrollToTop';
+
+export default function RootLayout() {
+  return (
+    <>
+      <a
+        href="#contenido"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+      >
+        Ir al contenido
+      </a>
+
+      <ScrollToTop />
+      <Navbar />
+
+      <main id="contenido">
+        <Outlet />
+      </main>
+
+      <Footer />
+    </>
+  );
+}
